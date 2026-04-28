@@ -17,7 +17,7 @@ You must run this in **Google Colab** or on a **GCP Compute Engine VM** with an 
 1. Open [Google Colab](https://colab.research.google.com/).
 2. Go to **Runtime** -> **Change runtime type** -> Select **T4 GPU**.
 3. Create a new cell and clone this repo: 
-   `!git clone https://github.com/your-username/genai-lab-3-serving.git`
+   `!git clone https://github.com/antounyaacoub/genai-lab-3-serving.git`
 4. Change directory: 
    `%cd genai-lab-3-serving`
 5. Install dependencies (this takes ~2 minutes to install vLLM's CUDA wheels):
