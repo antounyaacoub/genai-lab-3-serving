@@ -1,5 +1,25 @@
+import sys
+import io
 import time
 from vllm import LLM, SamplingParams
+
+# Save original stdout/stderr
+original_stdout = sys.stdout
+original_stderr = sys.stderr
+
+# Define a dummy file class that provides a fileno method
+class DummyFile(io.TextIOBase):
+    def write(self, s):
+        # Optionally, you can pipe this to the original stdout/stderr
+        # to still see some vLLM internal output if desired.
+        # For now, we'll just discard it to avoid further fileno issues.
+        pass
+    def fileno(self):
+        return 1 # Return an arbitrary valid file descriptor number
+
+# Patch sys.stdout and sys.stderr with our dummy
+sys.stdout = DummyFile()
+sys.stderr = DummyFile()
 
 # We scale the load up to 200 concurrent tasks
 prompts = [
@@ -25,6 +45,7 @@ try:
         gpu_memory_utilization=0.2, # TODO: Fix this. 
         # max_model_len=...         # TODO: Add this to optimize memory blocks
         # max_num_seqs=...          # TODO: Add this to maximize batch size
+        enforce_eager=True            # Bypasses the CUDA Graph memory spike
     )
 
     sampling_params = SamplingParams(max_tokens=50, temperature=0.0)
